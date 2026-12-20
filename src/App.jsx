@@ -3,7 +3,7 @@ import { Draggable } from "gsap/all";
 import { useEffect, useMemo, useState } from "react";
 
 import { NavBar, Dock, Desktop } from "#components";
-import { TerminalWindow, ResumeWindow, ContactWindow, MarkdownWindowContent, BlogsWindow, GithubWindow } from "#windows";
+import { TerminalWindow, ResumeWindow, ContactWindow, MarkdownWindowContent, BlogsWindow, GithubWindow, ProjectsWindow } from "#windows";
 import WindowWrapper from "#hoc/WindowWrapper";
 import MobileShell from "./mobile/MobileShell.jsx";
 import { markdownWindowsList } from "#store/window.js";
@@ -73,6 +73,7 @@ const App = () => {
             <ResumeWindow/>
             <BlogsWindow/>
             <GithubWindow/>
+            <ProjectsWindow/>
 
             {dynamicWindows.map((windowConfig) => {
                 const WrappedWindow = windowConfig.Wrapped;

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import dayjs from "dayjs";
 import { FileText } from "lucide-react";
 
 import useWindowStore, { markdownWindowsList } from "#store/window.js";
+import useClock from "#utils/useClock.js";
 import { Terminal } from "#windows/Terminal.jsx";
 import { Resume } from "#windows/Resume.jsx";
 import { Contact } from "#windows/Contact.jsx";
@@ -57,17 +57,6 @@ const LINKEDIN = { name: "LinkedIn", icon: "/files/images/linkedin.png", fill: t
 
 const HOME = { app: null, folder: false };
 const readNav = (state) => state?.mobileNav ?? HOME;
-
-const useClock = () => {
-    const [now, setNow] = useState(() => dayjs());
-
-    useEffect(() => {
-        const id = setInterval(() => setNow(dayjs()), 10_000);
-        return () => clearInterval(id);
-    }, []);
-
-    return now;
-};
 
 const StatusBar = ({ time, dark }) => (
     <div className={`mobile-status-bar ${dark ? "text-white" : "text-gray-900"}`}>

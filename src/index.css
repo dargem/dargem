@@ -68,18 +68,6 @@ body {
         @apply p-1 hover:bg-blue-100/50 rounded hover:cursor-default;
     }
     
-    #welcome {
-        @apply text-gray-200 flex flex-col justify-center items-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none max-sm:h-screen max-sm:w-full max-sm:px-10;
-        
-        .small-screen {
-            @apply sm:hidden m-7 bg-red-300/20 backdrop-blur-lg p-3 rounded-md absolute top-10;
-            
-            p {
-                @apply flex-1 text-[16px] text-center font-roboto text-gray-400;
-            }
-        }
-    }
-    
     #dock {
         @apply absolute bottom-2 left-1/2 -translate-x-1/2 z-50 select-none max-sm:hidden;
         
@@ -107,12 +95,8 @@ body {
             @apply size-3.5 rounded-full bg-[#ff6157] cursor-pointer;
         }
         
-        .minimize {
-            @apply size-3.5 rounded-full bg-[#ffc030];
-        }
-        
         .maximize {
-            @apply size-3.5 rounded-full bg-[#2acb42];
+            @apply size-3.5 rounded-full bg-[#2acb42] cursor-pointer;
         }
     }
 
@@ -143,50 +127,6 @@ body {
 
         & > :nth-child(3) {
             justify-self: end;
-        }
-    }
-    
-    #safari {
-        @apply w-4xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-        
-        .search {
-            @apply flex items-center gap-3 w-2/3 bg-white border border-gray-300 rounded-lg px-3 py-2;
-            
-            input {
-                @apply placeholder:text-gray-400;
-            }
-        }
-        
-        .blog {
-            @apply bg-white p-10 max-w-4xl mx-auto;
-            
-            h2 {
-                @apply text-xl font-bold text-pink-600 mb-10;
-            }
-            
-            .blog-post {
-                @apply grid grid-cols-12 space-x-5;
-                
-                img {
-                    @apply size-full rounded-md object-cover;
-                }
-                
-                .content {
-                    @apply col-span-10 space-y-3;
-                    
-                    p {
-                        @apply text-xs text-gray-500;
-                    }
-                    
-                    h3 {
-                        @apply font-semibold text-base text-gray-800;
-                    }
-                    
-                    a {
-                        @apply text-blue-600 text-xs hover:underline flex items-center gap-3;
-                    }
-                }
-            }
         }
     }
     
@@ -283,66 +223,6 @@ body {
         @apply max-w-4xl w-[850px] absolute top-40 left-3/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
     }
     
-    #photos {
-        @apply max-w-3xl absolute top-96 left-1/2 -translate-y-1/2 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-        
-        .sidebar {
-            @apply w-3/12 flex-none bg-gray-50 border-r border-gray-200 flex flex-col p-5;
-            
-            h2 {
-                @apply text-xs font-medium text-gray-400 mb-1;
-            }
-            
-            ul {
-                li {
-                    @apply flex space-y-1 items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-colors;
-                    
-                    &:first-child {
-                        @apply bg-blue-100 text-blue-700;
-                    }
-                    
-                    img {
-                        @apply w-4;
-                    }
-                    
-                    p {
-                        @apply text-sm font-medium;
-                    }
-                }
-            }
-        }
-        
-        .gallery {
-            @apply p-5;
-            
-            ul {
-                @apply grid grid-cols-5 grid-rows-5 gap-2.5;
-                
-                li {
-                    img {
-                        @apply size-full object-cover rounded-lg;
-                    }
-                    
-                    &:first-child {
-                        @apply row-start-1 row-span-3 col-start-1 col-span-3;
-                    }
-                    
-                    &:nth-child(2) {
-                        @apply row-start-1 row-span-3 col-start-4 col-span-2;
-                    }
-                    
-                    &:nth-child(3) {
-                        @apply row-start-4 row-span-2 col-start-3 col-span-3;
-                    }
-                    
-                    &:last-child {
-                        @apply row-start-4 row-span-2 col-start-1 col-span-2;
-                    }
-                }
-            }
-        }
-    }
-    
     #resume {
         @apply w-fit h-fit absolute top-16 left-7/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
         
@@ -353,73 +233,69 @@ body {
         }
     }
     
-    #finder {
-        @apply absolute w-3xl left-40 top-20 shadow-2xl drop-shadow-2xl overflow-hidden rounded-xl;
-        
-        .sidebar {
-            @apply w-48 bg-gray-50 border-r border-gray-200 flex flex-col p-5 space-y-3;
-            
-            h3 {
-                @apply text-xs font-medium text-gray-400 mb-1;
-            }
-            
-            ul {
-                @apply space-y-1;
-                
-                .active {
-                    @apply bg-blue-100 text-blue-700;
-                }
-                
-                .not-active {
-                    @apply text-gray-700 hover:bg-gray-200;
-                }
-                
-                li {
-                    @apply flex items-center gap-2 px-3 py-2 rounded-md cursor-pointer transition-colors;
-                }
-            }
-        }
-        
-        .content {
-            @apply flex-1 p-8 bg-white max-w-2xl relative;
-            
-            li {
-                @apply absolute flex items-center flex-col gap-3;
-                
-                img {
-                    @apply object-contain object-center size-16 relative group-hover:scale-105;
-                }
-                
-                p {
-                    @apply text-sm text-center font-medium w-40;
-                }
-            }
-        }
-    }
-    
-    #txtfile {
-        @apply w-md absolute top-36 right-32 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-        
+    #projects {
+        @apply w-3xl absolute bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
+
         h2 {
             @apply font-bold text-sm text-center w-full;
         }
-    }
-    
-    #imgfile {
-        @apply w-xl absolute top-40 left-2/12 bg-white shadow-2xl drop-shadow-2xl rounded-xl overflow-hidden;
-        
-        #window-header {
+
+        .projects-body {
+            @apply overflow-y-auto bg-gray-50;
+        }
+
+        .projects-grid {
+            @apply grid grid-cols-2 gap-3 p-5 list-none;
+        }
+
+        .project-card {
+            @apply flex h-full w-full flex-col items-stretch rounded-xl border border-gray-200 bg-white p-4 text-left cursor-pointer shadow-sm transition-all duration-200;
+
+            &:hover {
+                @apply -translate-y-0.5 border-blue-300 shadow-md;
+
+                h3 {
+                    @apply text-blue-600;
+                }
+
+                svg {
+                    @apply translate-x-0.5 -translate-y-0.5 text-blue-600;
+                }
+            }
+
+            /* Title row with the "open" arrow in the corner */
+            .project-card-title {
+                @apply flex items-start justify-between gap-3;
+
+                svg {
+                    @apply size-4 shrink-0 text-gray-400 transition-all duration-200;
+                }
+            }
+
+            h3 {
+                @apply text-sm font-bold text-gray-900 transition-colors;
+            }
+
             p {
-                @apply font-bold text-[#5f6266];
+                @apply mt-1 font-sans text-xs leading-relaxed text-gray-600;
             }
         }
-        
-        .preview {
-            @apply p-2 bg-gray-200 max-h-[70vh];
-            
-            img {
-                @apply w-full h-fit object-contain object-center;
+
+        /* mt-auto pins tags to the bottom so they line up across a row */
+        .project-tags {
+            @apply mt-auto flex flex-wrap gap-1.5 pt-2.5 list-none;
+
+            li {
+                @apply flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-[11px] text-gray-600;
             }
+
+            span {
+                @apply size-2 rounded-full;
+            }
+        }
+
+        .projects-footer {
+            @apply border-t border-gray-200 py-1.5 text-center text-[11px] text-gray-400;
         }
     }
     
@@ -437,11 +313,29 @@ body {
                 
                 p {
                     @apply text-sm text-white text-center px-1 rounded-md group-hover:bg-blue-500 transition-colors max-w-40;
-                    /* Keeps labels legible over bright patches of the wallpaper */
+                    /* Keeps labels legible over bright patches of the wallpaper:
+                       a dark outline on the letters plus a soft dark glow behind the label (::before) */
+                    position: relative;
+                    isolation: isolate;
                     text-shadow:
-                        0 1px 2px rgb(0 0 0 / 0.95),
-                        0 0 4px rgb(0 0 0 / 0.9),
-                        0 0 10px rgb(0 0 0 / 0.7);
+                        0 0 1px rgb(0 0 0),
+                        0 1px 2px rgb(0 0 0),
+                        0 0 6px rgb(0 0 0 / 0.9);
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        inset: -6px -12px;
+                        z-index: -1;
+                        border-radius: 9999px;
+                        background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.4) 55%, transparent);
+                        transition: opacity 150ms;
+                    }
+                }
+
+                /* The glow would dim the blue hover highlight */
+                &:hover p::before {
+                    opacity: 0;
                 }
             }
         }

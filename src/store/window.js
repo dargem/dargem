@@ -1,8 +1,19 @@
-import { INITIAL_Z_INDEX, WINDOW_CONFIG, markdownLinks } from "#constants";
+import { INITIAL_Z_INDEX, WINDOW_CONFIG, markdownLinks, projectDetails } from "#constants";
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
 
 const markdownFiles = import.meta.glob('../markdown/*.md', { query: '?raw', import: 'default', eager: true });
+
+// Position in projectDetails sets the order; unlisted projects sort after, alphabetically
+const projectRank = (title) => {
+    const index = projectDetails.findIndex((project) => project.title === title);
+    return index === -1 ? Infinity : index;
+};
+
+const withDetails = (project) => {
+    const details = projectDetails.find(({ title }) => title === project.title);
+    return { ...project, description: details?.description ?? "", tags: details?.tags ?? [] };
+};
 
 export const markdownWindowsList = [
     ...Object.keys(markdownFiles).map((path) => {
@@ -22,7 +33,15 @@ export const markdownWindowsList = [
             url: link.url
         };
     })
-].sort((a, b) => a.title.localeCompare(b.title));
+]
+    .map(withDetails)
+    .sort((a, b) => (projectRank(a.title) - projectRank(b.title)) || a.title.localeCompare(b.title));
+
+if (import.meta.env.DEV) {
+    projectDetails
+        .filter(({ title }) => !markdownWindowsList.some((project) => project.title === title))
+        .forEach(({ title }) => console.warn(`projectDetails: no project titled "${title}"; check it matches the folder name`));
+}
 
 const markdownWindows = {};
 markdownWindowsList.forEach(({ key, title, content, url }) => {

@@ -18,7 +18,6 @@ const WindowControls = ({ target }) => {
 
     return <div id="window-controls">
         <div className="close" onClick={() => closeWindow(target)}/>
-        <div className="minimize"/>
         <div className="maximize" onClick={togglePresetSize} title={size ? "Restore size" : "Expand"}/>
     </div>;
 };

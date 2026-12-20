@@ -1,11 +1,12 @@
-import dayjs from "dayjs";
 
 import { navLinks, navIcons } from "#constants";
 import useWindowStore from "#store/window.js";
+import useClock from "#utils/useClock.js";
 
 const NavBar = () => {
 
     const { openWindow, closeWindow, windows } = useWindowStore();
+    const now = useClock();
 
     const toggleApp = (type) => {
         // open window logic
@@ -17,8 +18,6 @@ const NavBar = () => {
         } else {
             openWindow(type);
         }
-
-        console.log(windows);
     };
 
     return (
@@ -36,7 +35,7 @@ const NavBar = () => {
             </div>
 
             <div>
-                <time className="text-white text-base">{dayjs().format('ddd D MMM h:mm A')}</time>
+                <time className="text-white text-base">{now.format('ddd D MMM h:mm A')}</time>
             </div>
 
             <div>

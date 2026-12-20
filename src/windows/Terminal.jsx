@@ -22,11 +22,12 @@ Tap here to type commands and use help to see what is available. \
 For the full desktop experience, open the site on a larger screen.`;
 
 const VIRTUAL_FILES = {
-    "about_me.txt": `I'm an undergrad at the University of Newcastle, studying a double in computer & data science. \
-In my spare time I like learning topics that peak my fancy, ranging from:
+    "about_me.txt": `I'm an undergrad at the University of Newcastle. I'm in my third year of a double \
+degree in computer & data science with a 7.0 GPA and 91 WAM. \
+In my spare time I like learning things that pique my fancy, and have projects with topics ranging from:
   • Data orientated design
   • Humanoid soccer robots
-  • Template metaprogramming
+  • Template metaprogramming shenanigans (see TUI Art)
   • Competitive programming & Algorithms
   • Benchmarking programs
   • Random number generators
@@ -148,7 +149,7 @@ const handleCommand = async (cmd) => {
         case "exit":
             return { type: "exit" };
         default:
-            return { type: "output", text: `zsh: command not found: ${command}. Type 'help' for a list of commands.` };
+            return { type: "output", text: `fish: Unknown command: ${command}. Type 'help' for a list of commands.` };
     }
 };
 
