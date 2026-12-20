@@ -378,4 +378,6 @@ const Github = () => {
 
 const GithubWindow = WindowWrapper(Github, "github");
 
+export { Github };
+
 export default GithubWindow;

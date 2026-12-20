@@ -12,7 +12,8 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url,
 ).toString();
 
-const Resume = () => {
+// pageWidth fits the page to a given width (phones); otherwise it renders at a fixed scale
+const Resume = ({ pageWidth }) => {
     return (
         <>
             <div className="window-header">
@@ -31,7 +32,7 @@ const Resume = () => {
 
             <Document file="/files/Resume.pdf">
                 <Page pageNumber={1} 
-                scale={1.15}
+                {...(pageWidth ? { width: pageWidth } : { scale: 1.15 })}
                 renderTextlayer 
                 renderAnnotationLayer 
             />
@@ -41,5 +42,7 @@ const Resume = () => {
 };
 
 const ResumeWindow = WindowWrapper(Resume, 'resume');
+
+export { Resume };
 
 export default ResumeWindow;

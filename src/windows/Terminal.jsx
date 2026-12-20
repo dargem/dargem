@@ -3,6 +3,24 @@ import WindowWrapper from "#hoc/WindowWrapper";
 import WindowControls from "#components/WindowControls";
 import useWindowStore, { markdownWindowsList } from "#store/window.js";
 
+const DESKTOP_INSTRUCTIONS = `To navigate the site click on the navbar or folders to create a window. \
+Desktop folders contain markdown of my personal project. \
+The blog consists of a large series of interesting benchmarks and C++ features. \
+Click on the bottom right draggable or the green expand button to resize a window. \
+To drag windows around, click and drag on the window's top bar. \
+Click on the cross, or alternatively the terminal in the dock to close this. \
+If you find the text too small, zoom in with Ctrl +/-. \
+Alternatively print the md files through the command line. \
+Use help to see what is available.
+`;
+
+const MOBILE_INSTRUCTIONS = `To navigate the site tap the apps on the home screen. \
+The Projects folder contains markdown of my personal projects. \
+The blog consists of a large series of interesting benchmarks and C++ features. \
+To go back home, tap or swipe up on the bar at the bottom of the screen, or use your phone's back gesture. \
+Tap here to type commands and use help to see what is available. \
+For the full desktop experience, open the site on a larger screen.`;
+
 const VIRTUAL_FILES = {
     "about_me.txt": `I'm an undergrad at the University of Newcastle, studying a double in computer & data science. \
 In my spare time I like learning topics that peak my fancy, ranging from:
@@ -18,16 +36,7 @@ In my spare time I like learning topics that peak my fancy, ranging from:
 Python I use for competitive programming, analytics and anything I don't mind being done quick and dirty. \
 R is nice to use for statistical testing but I find not much else.`, 
 
-    "instructions.txt": `To navigate the site click on the navbar or folders to create a window. \
-Desktop folders contain markdown of my personal project. \
-The blog consists of a large series of interesting benchmarks and C++ features. \
-Click on the bottom right draggable or the green expand button to resize a window. \
-To drag windows around, click and drag on the window's top bar. \
-Click on the cross, or alternatively the terminal in the dock to close this. \
-If you find the text too small, zoom in with Ctrl +/-. \
-Alternatively print the md files through the command line. \
-Use help to see what is available.
-`
+    "instructions.txt": DESKTOP_INSTRUCTIONS
 };
 
 // Dynamically add markdown files to VIRTUAL_FILES
@@ -143,7 +152,9 @@ const handleCommand = async (cmd) => {
     }
 };
 
-const Terminal = () => {
+// On phones the terminal shows phone instructions and doesn't auto-focus,
+// so opening it doesn't pop up the on-screen keyboard
+const Terminal = ({ mobile = false }) => {
     const { closeWindow, setWindowSize, windows } = useWindowStore();
     const [inputVal, setInputVal] = useState("");
     const [history, setHistory] = useState([]);
@@ -172,6 +183,7 @@ const Terminal = () => {
         ];
         
         const runInitial = async () => {
+            VIRTUAL_FILES["instructions.txt"] = mobile ? MOBILE_INSTRUCTIONS : DESKTOP_INSTRUCTIONS;
             const initialHistory = [];
             for (const cmd of initialCommands) {
                 initialHistory.push({ type: "input", text: cmd });
@@ -185,7 +197,7 @@ const Terminal = () => {
         };
         
         runInitial();
-    }, []);
+    }, [mobile]);
 
     useLayoutEffect(() => {
         if (!initialHistoryReady || !isTerminalOpen || windows.terminal.size) {
@@ -222,10 +234,10 @@ const Terminal = () => {
     };
 
     useEffect(() => {
-        if (isTerminalOpen) {
+        if (isTerminalOpen && !mobile) {
             focusTerminalInput();
         }
-    }, [isTerminalOpen]);
+    }, [isTerminalOpen, mobile]);
 
     useEffect(() => {
         if (terminalRef.current) {
@@ -386,5 +398,7 @@ const Terminal = () => {
 };
 
 const TerminalWindow = WindowWrapper(Terminal, "terminal");
+
+export { Terminal };
 
 export default TerminalWindow;

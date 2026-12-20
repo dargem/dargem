@@ -518,6 +518,185 @@ body {
     }
 
 
+    /* ---------- Phone layout (src/mobile/MobileShell.jsx) ---------- */
+
+    #mobile-shell {
+        @apply relative select-none text-white;
+        --status-bar-h: 44px;
+        --home-indicator-h: 28px;
+    }
+
+    .mobile-status-bar {
+        @apply flex shrink-0 items-center justify-between px-7 text-sm font-semibold;
+        height: calc(var(--status-bar-h) + env(safe-area-inset-top));
+        padding-top: env(safe-area-inset-top);
+    }
+
+    /* Phone-width column, centred when a wider window gets the phone layout */
+    .mobile-home {
+        @apply mx-auto max-w-md px-5 pt-3;
+    }
+
+    .mobile-widget {
+        @apply w-full rounded-3xl border border-white/10 bg-[rgb(24,24,36)]/75 p-4 text-left text-sm leading-relaxed shadow-xl backdrop-blur-md transition-transform active:scale-[0.98];
+    }
+
+    .mobile-app-grid {
+        @apply mt-7 grid grid-cols-4 gap-x-2 gap-y-5;
+    }
+
+    .mobile-app-icon {
+        @apply flex min-w-0 flex-col items-center gap-1.5 transition-transform active:scale-95;
+    }
+
+    .mobile-icon-tile {
+        @apply flex size-15 items-center justify-center overflow-hidden rounded-[22%] border border-white/10 bg-[rgb(24,24,36)]/75 shadow-lg backdrop-blur-md;
+
+        img {
+            @apply size-[70%] object-contain;
+        }
+
+        svg {
+            @apply size-[55%] text-white;
+        }
+
+        &.is-filled {
+            @apply border-0;
+
+            img {
+                @apply size-full object-cover;
+            }
+        }
+    }
+
+    .mobile-folder-tile {
+        @apply grid grid-cols-3 content-start gap-0.5 bg-white/25 p-2;
+
+        img {
+            @apply size-full;
+        }
+    }
+
+    .mobile-icon-label {
+        @apply w-full truncate text-center text-xs text-white;
+        text-shadow:
+            0 1px 2px rgb(0 0 0 / 0.95),
+            0 0 6px rgb(0 0 0 / 0.8);
+    }
+
+    .mobile-dock {
+        @apply absolute inset-x-3 mx-auto flex max-w-md justify-around rounded-[2rem] border border-white/10 bg-[rgb(24,24,36)]/60 px-3 pt-3 pb-2 backdrop-blur-xl;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+
+        .mobile-app-icon {
+            @apply w-18;
+        }
+    }
+
+    .mobile-folder-overlay {
+        @apply fixed inset-0 z-40 flex flex-col items-center justify-center gap-5 bg-black/35 backdrop-blur-xl;
+        animation: mobile-fade-in 0.2s ease-out;
+
+        h2 {
+            @apply text-2xl font-bold text-white;
+            text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+        }
+    }
+
+    .mobile-folder-panel {
+        @apply grid grid-cols-3 gap-x-3 gap-y-5 rounded-[2rem] border border-white/15 bg-white/15 p-5;
+        width: min(88vw, 360px);
+        animation: mobile-zoom-in 0.22s ease-out;
+
+        .mobile-icon-label {
+            @apply line-clamp-2 whitespace-normal leading-tight;
+        }
+    }
+
+    .mobile-sheet {
+        @apply fixed inset-0 z-50 flex flex-col overflow-hidden bg-gray-50 text-gray-900;
+        animation: mobile-sheet-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+        &.is-dark {
+            background: #181825;
+            color: #cdd6f4;
+        }
+
+        &.is-closing {
+            animation: mobile-sheet-out 0.25s ease-in forwards;
+        }
+    }
+
+    /* Undo the desktop window placement (#terminal, #contact, ...) so apps fill the screen */
+    #mobile-shell .mobile-app {
+        position: relative;
+        inset: auto;
+        flex: 1 1 0;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        filter: none;
+        --window-height: calc(100dvh - var(--status-bar-h) - var(--home-indicator-h) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+
+        #window-controls {
+            visibility: hidden;
+        }
+
+        .window-header {
+            @apply rounded-none;
+            cursor: default;
+        }
+
+        /* iOS zooms the page when focusing inputs under 16px */
+        input {
+            font-size: 16px;
+        }
+    }
+
+    .mobile-home-indicator {
+        @apply flex w-full shrink-0 items-center justify-center;
+        height: calc(var(--home-indicator-h) + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+
+        span {
+            @apply block h-1.5 w-32 rounded-full;
+        }
+    }
+
+    @keyframes mobile-sheet-in {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+    }
+
+    @keyframes mobile-sheet-out {
+        from { transform: translateY(0); }
+        to { transform: translateY(100%); }
+    }
+
+    @keyframes mobile-fade-in {
+        from { opacity: 0; }
+    }
+
+    @keyframes mobile-zoom-in {
+        from { opacity: 0; transform: scale(0.85); }
+    }
+
+    /* Keep a 1ms animation rather than none so the close handler (animationend) still fires */
+    @media (prefers-reduced-motion: reduce) {
+        .mobile-sheet,
+        .mobile-sheet.is-closing,
+        .mobile-folder-overlay,
+        .mobile-folder-panel {
+            animation-duration: 1ms;
+        }
+    }
+
     .linkedin-widget {
     position: relative;
     }

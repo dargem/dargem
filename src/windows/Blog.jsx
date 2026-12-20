@@ -97,4 +97,6 @@ const Blogs = () => {
 
 const BlogsWindow = WindowWrapper(Blogs, 'blogs');
 
+export { Blogs };
+
 export default BlogsWindow;
