@@ -65,13 +65,6 @@ const dockApps = [
         canOpen: true,
         scale: 0.75
     },
-    {
-        id: "trash",
-        name: "Archive", // was "Trash"
-        icon: "bin.png",
-        canOpen: false,
-        scale: 1.03
-    },
 ];
 
 const linkedInWidgetId = '15379ab7-3a66-4053-a303-469240c62d27';
