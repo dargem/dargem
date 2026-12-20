@@ -1,15 +1,38 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import useWindowStore, { markdownWindowsList } from "#store/window.js";
+
+const TOP_OFFSET = 40;
+const LEFT_OFFSET = 40;
+const ROW_HEIGHT = 140;
+const COLUMN_WIDTH = 120;
+const BOTTOM_MARGIN = 24;
 
 const Desktop = () => {
     const { openWindow, closeWindow, windows } = useWindowStore();
+    const homeRef = useRef(null);
+    const [rowsPerColumn, setRowsPerColumn] = useState(markdownWindowsList.length);
+
+    // Fit as many folders in a column as the viewport allows, then wrap to the next column
+    useLayoutEffect(() => {
+        const updateRows = () => {
+            const homeTop = homeRef.current?.getBoundingClientRect().top ?? 0;
+            const available = window.innerHeight - homeTop - TOP_OFFSET - BOTTOM_MARGIN;
+            setRowsPerColumn(Math.max(1, Math.floor(available / ROW_HEIGHT)));
+        };
+
+        updateRows();
+        window.addEventListener("resize", updateRows);
+        return () => window.removeEventListener("resize", updateRows);
+    }, []);
 
     return (
-        <section id="home">
+        <section id="home" ref={homeRef}>
             <ul>
                 {markdownWindowsList.map(({ key, title }, index) => {
-                    // Position each folder icon in a column on the left
-                    const topPosition = 40 + index * 140; // 40px, 160px, 280px, etc.
-                    const leftPosition = 40; // 40px from the left
+                    const row = index % rowsPerColumn;
+                    const column = Math.floor(index / rowsPerColumn);
+                    const topPosition = TOP_OFFSET + row * ROW_HEIGHT;
+                    const leftPosition = LEFT_OFFSET + column * COLUMN_WIDTH;
 
                     return (
                         <li

@@ -7,7 +7,7 @@ const markdownFiles = import.meta.glob('../markdown/*.md', { query: '?raw', impo
 export const markdownWindowsList = [
     ...Object.keys(markdownFiles).map((path) => {
         const filename = path.split('/').pop().replace('.md', '');
-        const windowKey = `markdown-${filename.toLowerCase()}`;
+        const windowKey = `markdown-${filename.toLowerCase().replace(/\s+/g, '-')}`;
         return {
             key: windowKey,
             title: filename,

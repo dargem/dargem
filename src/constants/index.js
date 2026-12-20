@@ -498,7 +498,9 @@ const markdownLinks = [
     // { title: "Dargem", url: "https://github.com/tristan-vane/dargem/blob/main/README.md" }
     { title: "GeminiAPI", url: "https://github.com/dargem/copilot-gemini-wrapper/blob/main/README.md" },
     { title: "You're Absolutely Right", url: "https://github.com/dargem/you-re-absolutely-right/blob/main/README.md" },
-    { title: "SIMD RNG", url: "https://github.com/dargem/Xoroshiro64StarSIMD/blob/main/README.md" }
+    { title: "SIMD RNG", url: "https://github.com/dargem/Xoroshiro64StarSIMD/blob/main/README.md" },
+    { title: "Semantic Launcher", url: "https://github.com/dargem/semantic-launcher/blob/main/README.md" },
+    { title: "TUI Art", url: "https://github.com/dargem/TUI-Art/blob/main/README.md" }
 ];
 
 const WINDOW_CONFIG = {
